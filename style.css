@@ -15,3 +15,50 @@ dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(565px,100%);height:100
 #music-toggle{position:fixed;z-index:20;bottom:99px;left:4.5%;display:inline-flex;align-items:center;gap:11px;min-width:44px;min-height:44px;padding:10px 15px;border:1px solid #b0c3dc30;border-radius:7px;background:#080f19b8;backdrop-filter:blur(12px);color:#aab3bf;font-size:12px;transition:border-color .2s,color .2s}
 #music-toggle:hover,#music-toggle[data-playing=true]{border-color:#b8d5e875;color:#b8d5e8}.music-bars{display:flex;align-items:center;justify-content:center;gap:3px;width:19px;height:21px;direction:ltr}.music-bars i{display:block;width:2px;height:5px;background:currentColor;border-radius:2px}.music-bars i:nth-child(2){height:12px}.music-bars i:nth-child(3){height:18px}.music-bars i:nth-child(4){height:9px}#music-toggle[data-playing=true] .music-bars i{animation:music-wave 1.2s ease-in-out infinite alternate}.music-bars i:nth-child(2){animation-delay:-.6s!important}.music-bars i:nth-child(3){animation-delay:-.9s!important}.music-bars i:nth-child(4){animation-delay:-.3s!important}@keyframes music-wave{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
 @media(max-width:760px){#music-toggle{bottom:86px;left:6%;padding:10px 12px}#music-toggle .music-label{display:none}}
+
+/* Keep the reading order and spacing independent of the browser toolbar. */
+@media(max-width:760px),(pointer:coarse){
+  :root{--muted:#acb8c6;--soft:#cbd4de;--safe:env(safe-area-inset-bottom,0px)}
+  html{-webkit-text-size-adjust:100%;scroll-padding-bottom:calc(76px + var(--safe))}
+  #museum{height:100lvh;touch-action:pan-y pinch-zoom}
+  .hero,.hall-intro,.exhibit-panel,.bridge,.ending,dialog{overflow-wrap:anywhere}
+  .hero{height:auto;min-height:110svh;padding:clamp(95px,16svh,155px) 6% 22svh}
+  .hero h1,.exhibit-panel h2,.brand>span,.eyebrow{letter-spacing:normal;max-width:none}
+  .hero-content,.walk-note,.bridge,.ending-content{text-shadow:0 2px 8px #000,0 0 18px #000}
+  .hero-lede br{display:initial}
+  .hero-caption,.eyebrow,.panel-meta,.exhibit-panel .eyebrow{font-size:.875rem}
+  .scroll-cue{display:none}
+  .hall-intro{height:90svh}
+  .chapter{height:auto;min-height:300svh;display:flex;flex-direction:column;align-items:center;gap:28svh;padding:87svh 5% 44svh}
+  .chapter>*{position:relative;inset:auto;width:min(100%,32rem);flex:none}
+  .exhibit-panel{padding:clamp(17px,5.5vw,26px);background:#0a111be0}
+  .exhibit-panel h2{font-size:clamp(1.5rem,7.6vw,2rem);line-height:1.65}
+  .exhibit-panel p,.exercise p{font-size:1rem;line-height:1.95}
+  .secondary-panel .question,.bridge{font-size:1.35rem;line-height:1.85}
+  .bridge{margin-top:auto;text-wrap:balance}
+  .ending{height:auto;min-height:115svh;padding:20svh 6% 32svh}
+  dialog{background:#0a111af5;max-width:100%;padding:70px 6% calc(32px + var(--safe))}
+  .exercise{padding:16px}
+  #fallback{position:static;margin:0 auto;padding-bottom:calc(88px + var(--safe))}
+  .journey-hud{inset-inline:0;height:calc(62px + var(--safe));padding:0 4% var(--safe) calc(4% + 52px);gap:3vw;background:#070d15fa}
+  #place{display:none}
+  #steps{flex:1;min-width:0;gap:0;margin:0;max-width:280px}
+  #steps button{width:auto;flex:1;min-width:0;height:44px;padding:0 2px}
+  .pager{gap:8px;white-space:nowrap}
+  .pager button,#count{font-size:.875rem;min-width:0}
+  #music-toggle{bottom:calc(9px + var(--safe));left:4%;padding:0;justify-content:center;background:#09111b}
+  #music-toggle .music-label{display:none}
+}
+@media(max-width:760px){
+  header{height:auto;min-height:70px;gap:8px;inset-inline:4%}
+  nav{gap:clamp(6px,3vw,18px);flex-wrap:wrap}
+  nav button{padding:8px 0;font-size:.875rem}
+  .hero h1{font-size:clamp(2rem,9.8vw,3.6rem)}
+  .hero-lede{max-width:26rem}
+  .hero-lede br{display:none}
+}
+@media(max-width:365px){#count{display:none}.brand>span{font-size:23px}nav button{font-size:.8125rem}}
+@media(max-width:760px),(pointer:coarse){
+  .no-3d .chapter{min-height:0;padding:12svh 5% 14svh;gap:12svh}
+  .no-3d .scene-shade{background:radial-gradient(ellipse at 50% 20%,#18263888,transparent 74%)}
+}
