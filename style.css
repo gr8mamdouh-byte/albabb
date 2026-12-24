@@ -65,3 +65,11 @@ dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(565px,100%);height:100
 
 /* Paint the thin outline behind the fill to preserve the Arabic letterforms. */
 #hero-title,#hero-title em{-webkit-text-stroke:1.5px #000;paint-order:stroke fill}
+
+/* Authorship stays at the end of the journey, clear of the fixed navigation. */
+.ending{position:relative}
+.site-credits{position:absolute;bottom:calc(100px + env(safe-area-inset-bottom,0px));inset-inline:6%;padding-top:18px;border-top:1px solid var(--line);font-size:13px;line-height:2;text-align:center;color:#aab3bf}
+.site-credits p{margin:0}
+.site-credits p+p{font-size:12px;color:#909cab;margin-top:3px}
+.site-credits p>span:not([dir]){color:#c4d8e6;white-space:nowrap}
+@media(max-width:760px),(pointer:coarse){.site-credits{bottom:calc(86px + env(safe-area-inset-bottom,0px));inset-inline:6%;font-size:13px}.site-credits p+p{font-size:12px}}
